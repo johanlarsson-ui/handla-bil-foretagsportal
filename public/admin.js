@@ -227,6 +227,22 @@ async function loadSubmissions() {
   render(data.submissions);
 }
 
+const initialCaseParam = new URLSearchParams(window.location.search).get("case") || "";
+
+function applyInitialCaseFilter() {
+  if (initialCaseParam && !searchInput.value.trim()) {
+    searchInput.value = initialCaseParam;
+  }
+}
+
+function focusInitialBidInput() {
+  if (!initialCaseParam) return;
+  const input = listEl.querySelector(".bid-amount");
+  if (input && !input.value) {
+    input.focus();
+  }
+}
+
 async function boot() {
   const session = await api("/api/admin/session");
   if (!session.ok) {
@@ -234,7 +250,9 @@ async function boot() {
     return;
   }
   showAdmin(session.buyerName);
+  applyInitialCaseFilter();
   await loadSubmissions();
+  focusInitialBidInput();
 }
 
 loginForm.addEventListener("submit", async (event) => {
@@ -249,7 +267,9 @@ loginForm.addEventListener("submit", async (event) => {
       }),
     });
     showAdmin(result.buyerName);
+    applyInitialCaseFilter();
     await loadSubmissions();
+    focusInitialBidInput();
   } catch (error) {
     loginError.hidden = false;
     loginError.textContent = error.message;
