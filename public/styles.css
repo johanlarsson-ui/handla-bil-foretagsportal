@@ -1616,3 +1616,21 @@ html { scroll-behavior: smooth; }
 .consent span{flex:1}
 .airy-hero{padding-top:40px}
 .airy-card{padding:24px 26px}
+
+/* === Grön Handla Bil-hero (förslag 2) + mint toppmeny === */
+.home-airy header.navbar{background:#e2f5ed!important;border-bottom:1px solid #bfe5d6!important;box-shadow:none}
+.home-airy header.navbar a:not(.btn){color:#0f3d31}
+.home-airy .airy-hero{background:radial-gradient(900px 500px at 85% 10%,rgba(255,255,255,.08) 0%,transparent 60%),linear-gradient(135deg,#0b5d47 0%,#0f7a5d 55%,#12916e 100%)}
+.home-airy .airy-left .airy-eyebrow{color:#a7f3d0}
+.home-airy .airy-left .airy-eyebrow span{background:#a7f3d0}
+.home-airy .airy-left h1{color:#fff}
+.home-airy .airy-left h1 em{color:#8ff7dc}
+.home-airy .airy-left .airy-lead{color:rgba(255,255,255,.92)}
+.home-airy .airy-left .airy-checks li{color:#fff}
+.home-airy .airy-left .airy-checks li::before{color:#8ff7dc}
+.home-airy .airy-photo{border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.home-airy .airy-card{background:#fff;color:#0f252b;box-shadow:0 24px 60px rgba(0,0,0,.22);border-color:transparent}
+.home-airy .airy-steps{background:#eaf7f2}
+.home-airy .steps3 article{background:#fff;border-color:#d1ebe1}
+.home-airy #om-oss{background:#fff}.home-airy #kontakt{background:#eaf7f2}
+
