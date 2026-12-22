@@ -1044,8 +1044,31 @@ app.post("/api/admin/cars/:id/bid", requireAdmin, (req, res) => {
     submission.id
   );
 
+  const updatedSubmission = serializeSubmission(getSubmissionById.get(car.submission_id), {
+    includeInternal: true,
+  });
+  const updatedCar = updatedSubmission.cars.find((c) => c.id === car.id) || null;
+  notifyWebhook({
+    event: "bid_published",
+    publishedAt: nowIso(),
+    publishedBy: updatedBy,
+    caseCode: updatedSubmission.caseCode,
+    bidPath: updatedSubmission.bidPath,
+    bidUrl: `${publicOrigin(req)}${updatedSubmission.bidPath}`,
+    adminUrl: `${publicOrigin(req)}/admin?case=${encodeURIComponent(updatedSubmission.caseCode)}`,
+    company: {
+      name: updatedSubmission.companyName,
+      contactName: updatedSubmission.contactName,
+      email: updatedSubmission.email,
+      phone: updatedSubmission.phone,
+      city: updatedSubmission.city,
+    },
+    car: updatedCar,
+    allCars: updatedSubmission.cars,
+  });
+
   res.json({
-    submission: serializeSubmission(getSubmissionById.get(car.submission_id), { includeInternal: true }),
+    submission: updatedSubmission,
   });
 });
 
