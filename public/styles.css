@@ -1726,10 +1726,9 @@ html { scroll-behavior: smooth; }
 .airy-card .seg .seg-btn.is-active::before{content:"✓ ";font-weight:800}
 @media (max-width:480px){.airy-card .seg .seg-btn{padding:10px 8px;font-size:13px}}
 
-/* Tre enkla steg: interaktiva bubblor */
-.steps3 article,.home-airy .steps3 article{background:#ffffff;border:1.5px solid #cfe6dc;border-radius:28px;padding:26px;box-shadow:0 6px 20px rgba(11,93,71,0.06);cursor:pointer;transition:transform 0.28s cubic-bezier(0.22,1,0.36,1),box-shadow 0.28s ease,border-color 0.25s ease,background-color 0.25s ease}
-.steps3 article:hover,.steps3 article:focus-visible,.steps3 article.is-hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 42px rgba(11,93,71,0.16),0 4px 12px rgba(14,155,138,0.12);border-color:#0f7a5d;background-color:#f3fcf8;outline:none}
-.steps3 b{transition:transform 0.28s cubic-bezier(0.22,1,0.36,1),box-shadow 0.28s ease}
-.steps3 article:hover b,.steps3 article:focus-visible b,.steps3 article.is-hover b{transform:scale(1.12);box-shadow:0 6px 16px rgba(15,122,93,0.35)}
-@media (prefers-reduced-motion:reduce){.steps3 article,.steps3 b{transition:none}.steps3 article:hover,.steps3 article:focus-visible,.steps3 article.is-hover{transform:none}.steps3 article:hover b,.steps3 article:focus-visible b,.steps3 article.is-hover b{transform:none}}
-
+/* Tre enkla steg: lugna bubblor (ej klickbara) */
+.steps3 article,.home-airy .steps3 article{background:#ffffff;border:1.5px solid #cfe6dc;border-radius:28px;padding:26px;box-shadow:0 6px 20px rgba(11,93,71,0.06);cursor:default;transition:transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s ease,border-color 0.3s ease}
+.steps3 article:hover,.steps3 article.is-hover,.home-airy .steps3 article:hover,.home-airy .steps3 article.is-hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,93,71,0.10);border-color:#b8ddd0;background:#ffffff}
+.steps3 b{transition:box-shadow 0.3s ease}
+.steps3 article:hover b,.steps3 article.is-hover b{box-shadow:0 3px 8px rgba(15,122,93,0.15)}
+@media (prefers-reduced-motion:reduce){.steps3 article,.steps3 b{transition:none}.steps3 article:hover,.steps3 article.is-hover{transform:none}}
