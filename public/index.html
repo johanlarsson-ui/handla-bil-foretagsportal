@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Företagsinköp – Handla Bil Sverige AB</title>
-    <meta name="description" content="Skicka in en eller flera företagsbilar och få ett skarpt inköpsbud från Handla Bil Sverige AB." />
+    <meta name="description" content="Ska företaget sälja en bil eller hela fordonsparken? Handla Bil Sverige AB ger er personlig kontakt och hjälp hela vägen till affär." />
     <link rel="icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
   </head>
-  <body class="home-page">
+  <body class="home-page home-airy">
     <div class="site-header">
     <div class="info-bar">
       <div class="info-bar-inner">
@@ -23,11 +23,11 @@
     <header class="navbar">
       <div class="navbar-inner">
         <a class="brand" href="/">
-          <img src="/handlabil-logo.webp" alt="Handla Bil" />
+          <img src="/handlabil-logo.webp" alt="Handla Bil" /><span class="brand-name">Handla Bil Sverige AB</span>
         </a>
         <nav class="nav-links" aria-label="Sidnavigering">
-          <a href="#sa-gar-det-till">Så fungerar det</a>
-          <a href="#fordonspark">Företagsbilar</a>
+          <a href="#sa-fungerar-det">Så fungerar det</a>
+          <a href="#foretagsbilar">Företagsbilar</a>
           <a href="#om-oss">Om oss</a>
           <a href="#kontakt">Kontakt</a>
         </nav>
@@ -36,7 +36,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
             Bli uppringd
           </button>
-          <button type="button" class="case-login-open" id="open-case-login">Har du en ärendekod? Se dina bud</button>
+          <button type="button" class="case-login-open" id="open-case-login">Hämta mitt bud</button>
         </div>
       </div>
     </header>
@@ -63,234 +63,71 @@
         </div>
     </div>
 
-    <section class="band band-dark process" id="sa-gar-det-till">
-      <div class="band-inner">
-        <p class="process-kicker">— ENKELT HELA VÄGEN</p>
-        <div class="process-head">
-          <h2>Så går det till.</h2>
-          <p>Från första fråga till färdig affär – vi hjälper er att hitta en väg framåt.</p>
+    <main class="airy-hero" id="foretagsbilar">
+      <div class="airy-inner">
+        <div class="airy-left">
+          <p class="airy-eyebrow"><span></span>HANDLA BIL · FÖRETAGSINKÖP</p>
+          <h1>Enklare bilaffärer<br /><em>för företag.</em></h1>
+          <p class="airy-lead">Ska företaget sälja en bil eller se över hela fordonsparken? Hos oss får ni en personlig kontakt och hjälp hela vägen till affär.</p>
+          <ul class="airy-checks"><li>Personlig kontakt</li><li>Hjälp med pappersarbetet</li><li>En bil eller flera</li></ul>
+          <figure class="airy-photo">
+            <img src="/assets/fasad.png" alt="Handla Bil" />
+            <figcaption><strong>Välkommen till Handla Bil</strong><span>En personlig bilaffär för ert företag</span></figcaption>
+          </figure>
         </div>
-        <div class="process-steps">
-          <article>
-            <b>1</b>
-            <strong>Berätta om bilen</strong>
-            <p>Fyll i registreringsnummer eller beskriv era bilar. Lämna era kontaktuppgifter så hör vi av oss.</p>
-          </article>
-          <article>
-            <b>2</b>
-            <strong>Vi pratar värdering &amp; bud</strong>
-            <p>En av våra inköpare går igenom fordonen och lägger in tydliga bud i er privata budportal.</p>
-          </article>
-          <article>
-            <b>3</b>
-            <strong>Vi gör klart affären</strong>
-            <p>Om vi kommer överens betalar vi av leasingen eller eventuell restskuld direkt, sköter allt pappersarbete och hämtar bilarna kostnadsfritt.</p>
-          </article>
-        </div>
-        <p class="process-note">✓ Vi betalar av leasingen direkt till finansbolaget — eventuellt över- eller underskott regleras smidigt direkt via expressbetalning till kontot.</p>
-      </div>
-    </section>
-
-    <section class="hero-band">
-      <div class="bg" aria-hidden="true"></div>
-      <div class="overlay" aria-hidden="true"></div>
-      <div class="hero-band-inner">
-      <section class="hero">
-        <h1>Sälj företagets bilar – snabbt och enkelt</h1>
-        <p>Fyll i regnummer och miltal så återkommer vi med ett skarpt inköpsbud. Ingen inloggning behövs.</p>
-      </section>
-
-      <form class="panel" id="formular" novalidate>
-        <div class="hp" aria-hidden="true">
-          <label>Webbplats <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-        </div>
-
-        <section class="section">
-          <h2>Företag &amp; kontaktperson</h2>
-          <div class="grid">
-            <div class="field">
-              <label for="companyName">Företagsnamn</label>
-              <input id="companyName" name="companyName" autocomplete="organization" required />
-              <p class="error" data-error="companyName"></p>
-            </div>
-            <div class="field">
-              <label for="contactName">Kontaktperson</label>
-              <input id="contactName" name="contactName" autocomplete="name" required />
-              <p class="error" data-error="contactName"></p>
-            </div>
-            <div class="field">
-              <label for="email">E-post</label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
-              <p class="error" data-error="email"></p>
-            </div>
-            <div class="field">
-              <label for="phone">Telefonnummer</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
-              <p class="error" data-error="phone"></p>
-            </div>
-            <div class="field">
-              <label for="city">Ort / stad där bilarna står</label>
-              <input id="city" name="city" placeholder="Uppsala, Stockholm..." />
-              <p class="help">Valfritt</p>
-            </div>
-            <div class="field">
-              <span class="choice-label">Önskad tidpunkt för försäljning</span>
-              <div class="choice-row" data-choice="saleTiming">
-                <label class="chip"><input type="radio" name="saleTiming" value="Snarast" /><span>Snarast</span></label>
-                <label class="chip"><input type="radio" name="saleTiming" value="Inom 1–3 månader" /><span>Inom 1–3 månader</span></label>
-                <label class="chip"><input type="radio" name="saleTiming" value="Längre fram" /><span>Längre fram</span></label>
-              </div>
-              <p class="help">Valfritt</p>
-            </div>
+        <form class="airy-card" id="formular" novalidate>
+          <p class="card-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4z"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></svg>FÖRETAGSBILAR</p>
+          <h2>Berätta vad ni vill sälja</h2>
+          <p class="card-sub">Börja här, så tar vi kontakt för en värdering.</p>
+          <div class="seg" role="tablist">
+            <button type="button" class="seg-btn is-active" id="tab-one" role="tab" aria-selected="true">En bil</button>
+            <button type="button" class="seg-btn" id="tab-many" role="tab" aria-selected="false">Flera bilar</button>
           </div>
-        </section>
-
-        <section class="section">
-          <h2>Bilar</h2>
           <div id="cars"></div>
-          <p class="error" data-error="cars"></p>
-          <div class="actions" style="margin-top: 12px;">
-            <button type="button" class="add-car" id="add-car">+ Lägg till bil</button>
+          <button type="button" class="add-car-mini" id="add-car" hidden>+ Lägg till bil</button>
+          <div class="grid2">
+            <div class="field"><label for="companyName">Företagets namn *</label><input id="companyName" name="companyName" placeholder="Företagsnamn" autocomplete="organization" required /><span class="error" data-error="companyName"></span></div>
+            <div class="field"><label for="contactName">Kontaktperson *</label><input id="contactName" name="contactName" placeholder="För- och efternamn" autocomplete="name" required /><span class="error" data-error="contactName"></span></div>
+            <div class="field"><label for="phone">Telefonnummer *</label><input id="phone" name="phone" type="tel" placeholder="070-123 45 67" autocomplete="tel" required /><span class="error" data-error="phone"></span></div>
+            <div class="field"><label for="email">E-post *</label><input id="email" name="email" type="email" placeholder="namn@foretag.se" autocomplete="email" required /><span class="error" data-error="email"></span></div>
           </div>
-        </section>
-
-        <p class="form-error" id="form-error" hidden></p>
-        <div class="submit-row">
-          <div>
-            <button class="submit" type="submit" id="submit-btn">Skicka in för bud</button>
-            <p class="fineprint">Kostnadsfritt och helt utan förpliktelser · Era uppgifter behandlas konfidentiellt av Handla Bil Sverige AB och delas aldrig vidare.</p>
-          </div>
-        </div>
-      </form>
-      </div>
-    </section>
-
-    <section class="band band-white reveal-band promises-band" aria-label="Så jobbar vi">
-      <div class="band-inner">
-        <p class="section-kicker"><span></span>SÅ JOBBAR VI</p>
-        <h2 class="promises-title">Därför väljer företag <em>Handla Bil</em></h2>
-        <div class="promises-cards">
-          <article class="promise-card">
-            <span class="promise-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <strong>Bud inom 24 timmar</strong>
-            <p>Snabb och rättvis värdering baserad på aktuell marknadsdata och fordonens skick.</p>
-          </article>
-          <article class="promise-card">
-            <span class="promise-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <strong>Digitalt avtal &amp; trygg betalning</strong>
-            <p>Avtalet signeras digitalt och pengarna finns på företagets konto innan vi tar över bilen.</p>
-          </article>
-          <article class="promise-card">
-            <span class="promise-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
-            </span>
-            <strong>Vi löser restskuld &amp; leasing direkt</strong>
-            <p>Vi betalar av leasingen och restskulden direkt till finansbolaget — eventuellt över- eller underskott regleras direkt via expressbetalning in på kontot.</p>
-          </article>
-          <article class="promise-card">
-            <span class="promise-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
-            </span>
-            <strong>Kostnadsfri upphämtning i hela Sverige</strong>
-            <p>Vi hämtar bilarna på plats hos ert företag i hela landet, helt utan extra kostnad.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-soft reveal-band" id="fordonspark">
-      <div class="band-inner">
-        <p class="section-kicker"><span></span>FORDONSPARK &amp; TRANSPORTBILAR</p>
-        <h2>En bil eller en hel fordonspark</h2>
-        <div class="card-grid two">
-          <article class="info-card">
-            <h3>En tjänstebil som ska vidare</h3>
-            <p>Snabb värdering och smidig avveckling när en bil ska lämna företaget.</p>
-          </article>
-          <article class="info-card">
-            <h3>Transportbilar och skåpbilar</h3>
-            <p>Vi köper även transportbilar och skåpbilar. Beskriv fordonen i samma förfrågan så värderar vi hela behovet.</p>
-          </article>
-          <article class="info-card">
-            <h3>Flera bilar samtidigt</h3>
-            <p>Samla hela fordonsparken i samma förfrågan och få bud per bil plus totalsumma i er egen budportal.</p>
-          </article>
-          <article class="info-card">
-            <h3>Ägt eller leasat</h3>
-            <p>Vi hanterar både ägda bilar, momsfordon och leasingavslut eller restskuld.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-white reviews-band reveal-band">
-      <div class="band-inner">
-        <p class="reviews-kicker"><span></span>KUNDRECENSIONER</p>
-        <h2 class="reviews-title">Vad säger <em>våra kunder?</em></h2>
-        <div class="reviews-layout">
-          <div class="reviews-summary">
-            <img class="reviews-thumb" src="/assets/fasad.png" alt="Handla Bil Sverige AB" />
-            <div>
-              <strong>Handla Bil Sverige AB</strong>
-              <div class="stars" aria-label="4,5 av 5 stjärnor">★★★★★</div>
-              <p class="reviews-count">744 Google-recensioner</p>
-              <p class="reviews-sub">Uppsala 4,5 ★ · Östersund 4,6 ★</p>
+          <div class="field"><label for="vatLeasing">Moms / ägande <small>(valfritt)</small></label>
+            <select id="vatLeasing" name="vatLeasing"><option value="Vet ej">Välj om ni vet</option><option value="Momsbil">Momsbil (25 %)</option><option value="VMB">Ej moms (VMB)</option></select>
+            <span class="vat-note" id="vat-note"></span></div>
+          <details class="more">
+            <summary>Lägg till fler detaljer (restskuld, utrustning, kommentar)</summary>
+            <div class="more-body">
+              <div class="field"><label for="debt">Restskuld (valfritt)</label><input id="debt" inputmode="numeric" placeholder="t.ex. 150 000" />
+                <div class="seg-mini"><label><input type="radio" name="remainingDebtVat" value="inkl" checked /> Inkl. moms</label><label><input type="radio" name="remainingDebtVat" value="exkl" /> Exkl. moms</label></div>
+                <span class="debt-vat-preview" id="debt-preview"></span></div>
+              <div class="grid2 opts">
+                <div class="field"><label>S&amp;V-hjul</label><div class="seg-mini"><label><input type="radio" name="summerWinterWheels" data-field="summerWinterWheels" value="Ja" /> Ja</label><label><input type="radio" name="summerWinterWheels" data-field="summerWinterWheels" value="Nej" /> Nej</label></div></div>
+                <div class="field"><label>Dragkrok</label><div class="seg-mini"><label><input type="radio" name="towbar" data-field="towbar" value="Ja" /> Ja</label><label><input type="radio" name="towbar" data-field="towbar" value="Nej" /> Nej</label></div></div>
+                <div class="field"><label>2 nycklar</label><div class="seg-mini"><label><input type="radio" name="twoKeys" data-field="twoKeys" value="Ja" /> Ja</label><label><input type="radio" name="twoKeys" data-field="twoKeys" value="Nej" /> Nej</label></div></div>
+                <div class="field"><label>Servicehistorik</label><div class="seg-mini"><label><input type="radio" name="serviceHistory" data-field="serviceHistory" value="Ja" /> Ja</label><label><input type="radio" name="serviceHistory" data-field="serviceHistory" value="Delvis" /> Delvis</label><label><input type="radio" name="serviceHistory" data-field="serviceHistory" value="Vet ej" /> Vet ej</label></div></div>
+                <div class="field"><label for="city">Ort</label><input id="city" name="city" placeholder="Uppsala, Stockholm..." /></div>
+                <div class="field"><label for="saleTiming">Önskad tidpunkt</label><select id="saleTiming" name="saleTiming"><option value="">Ingen preferens</option><option>Snarast</option><option>Inom 1–3 månader</option><option>Längre fram</option></select></div>
+              </div>
+              <div class="field"><label for="notes">Kommentar</label><textarea id="notes" rows="3" placeholder="Utrustning, skador, leasingbolag..."></textarea></div>
             </div>
-          </div>
+          </details>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <label class="consent"><input type="checkbox" id="consent" required /> <span>Jag har tagit del av <button type="button" class="linkish" id="open-privacy">integritetspolicyn</button> och samtycker till behandlingen av mina personuppgifter. *</span></label>
+          <span class="error" data-error="consent"></span>
+          <p class="form-error" id="form-error" hidden></p>
+          <button class="airy-submit" type="submit" id="submit-btn">Skicka förfrågan</button>
+        </form>
+      </div>
+    </main>
 
-          <div class="reviews-cards">
-            <article class="review-card">
-              <div class="review-top">
-                <span class="review-avatar" style="background:#7c5cbf">D</span>
-                <div class="review-author">
-                  <strong>Desiree Persson</strong>
-                  <span>Google-recension</span>
-                </div>
-                <svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.07.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.3v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.31A7.2 7.2 0 0 1 4.92 12c0-.8.14-1.58.38-2.31V6.6H1.3A12 12 0 0 0 0 12c0 1.94.46 3.77 1.3 5.4l4-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.3 6.6l4 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"/></svg>
-              </div>
-              <div class="review-rating">
-                <span class="stars">★★★★★</span>
-                <svg class="v-check" viewBox="0 0 20 20" aria-label="Verifierat Google-omdöme"><circle cx="10" cy="10" r="9" fill="#3b82f6"/><path d="M6.2 10.3 8.7 12.8 14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <p>Bra bemötande, lyssnar in kundens behov samt mycket hjälpsamma.</p>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <span class="review-avatar" style="background:#9333ea">C</span>
-                <div class="review-author">
-                  <strong>Christoffer C.</strong>
-                  <span>Google-recension</span>
-                </div>
-                <svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.07.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.3v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.31A7.2 7.2 0 0 1 4.92 12c0-.8.14-1.58.38-2.31V6.6H1.3A12 12 0 0 0 0 12c0 1.94.46 3.77 1.3 5.4l4-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.3 6.6l4 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"/></svg>
-              </div>
-              <div class="review-rating">
-                <span class="stars">★★★★★</span>
-                <svg class="v-check" viewBox="0 0 20 20" aria-label="Verifierat Google-omdöme"><circle cx="10" cy="10" r="9" fill="#3b82f6"/><path d="M6.2 10.3 8.7 12.8 14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <p>Mycket bra hanterad försäljningsprocess, skönt med en seriös bilhandlare.</p>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <span class="review-avatar" style="background:#e14986">P</span>
-                <div class="review-author">
-                  <strong>Peter Grönwall</strong>
-                  <span>Google-recension</span>
-                </div>
-                <svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.07.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.3v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.31A7.2 7.2 0 0 1 4.92 12c0-.8.14-1.58.38-2.31V6.6H1.3A12 12 0 0 0 0 12c0 1.94.46 3.77 1.3 5.4l4-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.3 6.6l4 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"/></svg>
-              </div>
-              <div class="review-rating">
-                <span class="stars">★★★★★</span>
-                <svg class="v-check" viewBox="0 0 20 20" aria-label="Verifierat Google-omdöme"><circle cx="10" cy="10" r="9" fill="#3b82f6"/><path d="M6.2 10.3 8.7 12.8 14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <p>Vi fick väldigt bra bemötande och hjälp på utmärkt sätt. Skönt att prata med en trevlig bilhandlare.</p>
-            </article>
-          </div>
+    <section class="band airy-steps" id="sa-fungerar-det">
+      <div class="band-inner">
+        <p class="section-kicker"><span></span>SÅ FUNGERAR DET</p>
+        <h2>Tre enkla steg</h2>
+        <div class="steps3">
+          <article><b>1</b><strong>Berätta om bilen</strong><p>Regnummer, miltal och kontaktuppgifter räcker för att komma igång.</p></article>
+          <article><b>2</b><strong>Få ert bud</strong><p>Vi värderar och skickar ett skarpt bud till er e-post och budportal.</p></article>
+          <article><b>3</b><strong>Vi sköter resten</strong><p>Digitalt avtal, restskuld, betalning och upphämtning i hela Sverige.</p></article>
         </div>
       </div>
     </section>
@@ -305,7 +142,7 @@
           <p>Varje dag möter vi nya kunder, bygger relationer och hjälper människor att göra trygga bilaffärer. Det är en stor del av det som gör jobbet så roligt.</p>
           <p>Bakom verksamheten står ett engagerat team i Uppsala och Östersund där samarbete, ansvar och arbetsglädje är en självklar del av vardagen.</p>
           <p class="about-cta-lead"><strong>Vill ni sälja företagets bilar?</strong></p>
-          <a class="btn btn-primary" href="#formular">Skicka in bil för bud</a>
+          <a class="btn btn-primary" href="#formular">Berätta vad ni vill sälja</a>
         </div>
       </div>
     </section>
@@ -337,34 +174,6 @@
       </div>
     </section>
 
-    <section class="band band-white reveal-band">
-      <div class="band-inner">
-        <p class="section-kicker"><span></span>VANLIGA FRÅGOR</p>
-        <h2>Vanliga frågor</h2>
-        <div class="faq">
-          <details>
-            <summary>Hur skyddas våra uppgifter?</summary>
-            <p>Uppgifterna hanteras konfidentiellt av Handla Bil Sverige AB, används bara för värdering och bud och delas aldrig vidare.</p>
-          </details>
-          <details>
-            <summary>Kan vi skicka in flera bilar samtidigt?</summary>
-            <p>Ja. Lägg till alla bilar i samma ärende så får ni tydliga bud per bil och totalsumma i er privata budportal.</p>
-          </details>
-          <details>
-            <summary>Vad gäller om bilarna är leasade eller har restskuld?</summary>
-            <p>Ange leasing eller restskuld i formuläret så räknar vi med det och visar även netto efter restskuld.</p>
-          </details>
-          <details>
-            <summary>Hur fungerar hämtning och betalning?</summary>
-            <p>Vi går igenom upphämtning, lösen av eventuell restskuld, betalning och allt pappersarbete tillsammans.</p>
-          </details>
-          <details>
-            <summary>Är en förfrågan bindande?</summary>
-            <p>Nej. Det är helt kostnadsfritt och utan förpliktelser. Ni ser buden i lugn och ro och bestämmer själva.</p>
-          </details>
-        </div>
-      </div>
-    </section>
 
     <footer class="footer site-footer">
       <div class="band-inner">
@@ -390,90 +199,26 @@
       </div>
     </footer>
 
+
+    <div class="modal" id="privacy-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Integritetspolicy</h2>
+        <p class="help">Handla Bil Sverige AB använder uppgifterna ni lämnar (företag, kontaktperson, telefon, e-post och bilinformation) enbart för att värdera bilarna, lämna bud och kontakta er om affären. Uppgifterna delas inte med tredje part för marknadsföring och raderas när de inte längre behövs. Kontakta johan.larsson@handlabil.se om ni vill få era uppgifter utdragna eller raderade.</p>
+        <div class="actions"><button class="btn btn-primary" type="button" id="close-privacy">Stäng</button></div>
+      </div>
+    </div>
+
     <template id="car-template">
-      <article class="car">
-        <div class="car-head">
-          <div class="car-head-main">
-            <strong class="car-title">Bil 1</strong>
-            <span class="car-summary"></span>
-          </div>
-          <div class="car-head-actions">
-            <button type="button" class="toggle-car" aria-expanded="true">Fäll ihop</button>
-            <button type="button" class="remove-car" hidden>Ta bort</button>
-          </div>
-        </div>
-        <div class="car-body">
-        <div class="grid">
-          <div class="field">
-            <label>Registreringsnummer</label>
-            <input class="reg" name="registrationNumber" maxlength="10" autocomplete="off" required />
-            <p class="error" data-car-error="registrationNumber"></p>
-          </div>
-          <div class="field">
-            <label>Miltal (mil)</label>
-            <input class="mileage" name="mileage" inputmode="numeric" placeholder="15 100" required />
-            <p class="error" data-car-error="mileage"></p>
-          </div>
-          <div class="field">
-            <label>Restskuld / lösenbelopp (kr)</label>
-            <input class="debt" name="remainingDebt" inputmode="numeric" />
-            <div class="choice-row debt-vat">
-              <label class="chip"><input type="radio" data-field="remainingDebtVat" value="inkl" checked /><span>Inkl. moms</span></label>
-              <label class="chip"><input type="radio" data-field="remainingDebtVat" value="exkl" /><span>Exkl. moms</span></label>
-            </div>
-            <p class="help debt-vat-preview"></p>
-            <p class="help">Valfritt – lämna tomt om bilen är obelånad</p>
-            <p class="error" data-car-error="remainingDebt"></p>
-          </div>
-        </div>
-        <div class="choices">
-          <div>
-            <span class="choice-label">Dragkrok</span>
-            <div class="choice-row">
-              <label class="chip"><input type="radio" data-field="towbar" value="Ja" /><span>Ja</span></label>
-              <label class="chip"><input type="radio" data-field="towbar" value="Nej" /><span>Nej</span></label>
-            </div>
-          </div>
-          <div>
-            <span class="choice-label">Sommar- &amp; vinterhjul</span>
-            <div class="choice-row">
-              <label class="chip"><input type="radio" data-field="summerWinterWheels" value="Ja" /><span>Ja</span></label>
-              <label class="chip"><input type="radio" data-field="summerWinterWheels" value="Nej" /><span>Nej</span></label>
-            </div>
-          </div>
-          <div>
-            <span class="choice-label">Moms</span>
-            <div class="choice-row">
-              <label class="chip"><input type="radio" data-field="vatLeasing" value="Momsbil" /><span>Momsbil (25 %)</span></label>
-              <label class="chip"><input type="radio" data-field="vatLeasing" value="VMB" /><span>Ej moms (VMB)</span></label>
-              <label class="chip"><input type="radio" data-field="vatLeasing" value="Vet ej" /><span>Vet ej</span></label>
-            </div>
-            <p class="help vat-note"></p>
-          </div>
-          <div>
-            <span class="choice-label">2 nycklar</span>
-            <div class="choice-row">
-              <label class="chip"><input type="radio" data-field="twoKeys" value="Ja" /><span>Ja</span></label>
-              <label class="chip"><input type="radio" data-field="twoKeys" value="Nej" /><span>Nej</span></label>
-            </div>
-          </div>
-          <div>
-            <span class="choice-label">Fullständig servicehistorik</span>
-            <div class="choice-row">
-              <label class="chip"><input type="radio" data-field="serviceHistory" value="Ja" /><span>Ja</span></label>
-              <label class="chip"><input type="radio" data-field="serviceHistory" value="Delvis" /><span>Delvis</span></label>
-              <label class="chip"><input type="radio" data-field="serviceHistory" value="Vet ej" /><span>Vet ej</span></label>
-            </div>
-          </div>
-        </div>
-        <div class="field" style="margin-top: 12px;">
-          <label>Övrigt / skick</label>
-          <textarea class="notes" name="notes" maxlength="400" rows="2" placeholder="T.ex. kända skador, stenskott, däckskick, varningslampor eller annat bra att veta"></textarea>
-        </div>
-        </div>
-      </article>
-    </template>
-    <script src="/app.js"></script>
+  <div class="car">
+    <div class="car-head"><span class="car-title">Bil 1</span><button type="button" class="remove-car" aria-label="Ta bort bil">Ta bort</button></div>
+    <div class="grid2">
+      <div class="field"><label>Registreringsnummer *</label><input class="reg" data-key="reg" placeholder="ABC123" autocomplete="off" required /><span class="error" data-car-error="registrationNumber"></span></div>
+      <div class="field"><label>Miltal *</label><input class="mileage" inputmode="numeric" placeholder="t.ex. 8 500" required /><span class="error" data-car-error="mileage"></span></div>
+    </div>
+  </div>
+</template>
+
+    <script src="/app.js?v=3"></script>
       <div class="modal" id="callback-modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="callback-title">
         <h2 id="callback-title">Bli uppringd</h2>
