@@ -1618,8 +1618,6 @@ html { scroll-behavior: smooth; }
 .airy-card{padding:24px 26px}
 
 /* === Grön Handla Bil-hero (förslag 2) + mint toppmeny === */
-.home-airy header.navbar{background:#e2f5ed!important;border-bottom:1px solid #bfe5d6!important;box-shadow:none}
-.home-airy header.navbar a:not(.btn){color:#0f3d31}
 .home-airy .airy-hero{background:radial-gradient(900px 500px at 85% 10%,rgba(255,255,255,.08) 0%,transparent 60%),linear-gradient(135deg,#0b5d47 0%,#0f7a5d 55%,#12916e 100%)}
 .home-airy .airy-left .airy-eyebrow{color:#a7f3d0}
 .home-airy .airy-left .airy-eyebrow span{background:#a7f3d0}
