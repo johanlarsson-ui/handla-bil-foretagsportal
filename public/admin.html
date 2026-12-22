@@ -9,28 +9,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
   </head>
   <body class="admin-page">
     <div class="bg" aria-hidden="true"></div>
     <div class="overlay" aria-hidden="true"></div>
     <div class="site-header">
-    <div class="info-bar">
-      <div class="info-bar-inner">
-        <span>Uppsala – <a href="tel:+46184744250">018-474 42 50</a></span>
-        <span>Östersund – <a href="tel:+4663123123">063-12 31 23</a></span>
-        <span>Upphämtning i hela Sverige</span>
+      <div class="info-bar">
+        <div class="info-bar-inner">
+          <span>Uppsala – <a href="tel:+46184744250">018-474 42 50</a></span>
+          <span>Östersund – <a href="tel:+4663123123">063-12 31 23</a></span>
+          <span>Upphämtning i hela Sverige</span>
+        </div>
       </div>
+      <header class="navbar">
+        <div class="navbar-inner">
+          <a class="brand" href="/">
+            <img src="/handlabil-logo.webp" alt="Handla Bil" />
+          </a>
+          <p class="nav-user" id="admin-user">Intern översikt</p>
+        </div>
+      </header>
     </div>
-    <header class="navbar">
-      <div class="navbar-inner">
-        <a class="brand" href="/">
-          <img src="/handlabil-logo.webp" alt="Handla Bil" />
-        </a>
-        <p class="nav-user" id="admin-user">Intern översikt</p>
-      </div>
-    </header>
-    </div>
+
     <main class="page">
       <section class="panel login-card" id="login-view">
         <h1>Logga in</h1>
@@ -55,23 +56,191 @@
       </section>
 
       <section id="admin-view" hidden>
-        <div class="hero">
-          <h1>Inkomna företagsinskick</h1>
-          <p id="admin-hero-user">Sök, uppdatera status och exportera underlaget.</p>
+        <div class="hero admin-hero-bar">
+          <div>
+            <h1>Företagsinköp – Admin</h1>
+            <p id="admin-hero-user">Hantera inkomna ärenden, bud och företagskunder.</p>
+          </div>
+          <button class="logout" type="button" id="logout">Logga ut</button>
         </div>
-        <div class="panel">
+
+        <nav class="admin-main-tabs" role="tablist" aria-label="Huvudvyer">
+          <button type="button" class="admin-main-tab is-active" id="main-tab-cases" data-view="cases" role="tab" aria-selected="true">
+            Ärenden <span class="tab-badge" id="tab-count-cases">0</span>
+          </button>
+          <button type="button" class="admin-main-tab" id="main-tab-customers" data-view="customers" role="tab" aria-selected="false">
+            Kundkort <span class="tab-badge" id="tab-count-customers">0</span>
+          </button>
+        </nav>
+
+        <!-- ÄRENDEN VIEW -->
+        <div class="panel" id="cases-panel">
+          <div class="admin-filter-pills" id="cases-filter-pills" role="tablist" aria-label="Filtrera ärenden">
+            <button type="button" class="filter-pill is-active" data-assigned="all">Alla <span class="pill-count" id="case-count-all">0</span></button>
+            <button type="button" class="filter-pill" data-assigned="johan">Personbilar (Johan) <span class="pill-count" id="case-count-johan">0</span></button>
+            <button type="button" class="filter-pill" data-assigned="jonas">Transportbilar (Jonas) <span class="pill-count" id="case-count-jonas">0</span></button>
+          </div>
           <div class="admin-toolbar">
             <input id="search" type="search" placeholder="Sök företag, ärendekod, regnummer…" />
             <div class="actions">
               <a class="btn btn-primary" id="export-csv" href="/api/admin/export.csv">Exportera CSV</a>
-              <button class="logout" type="button" id="logout">Logga ut</button>
             </div>
           </div>
           <p class="help" id="admin-status"></p>
           <div class="admin-list" id="admin-list"></div>
         </div>
+
+        <!-- KUNDKORT VIEW -->
+        <div class="panel" id="customers-panel" hidden>
+          <div class="admin-filter-pills" id="customers-filter-pills" role="tablist" aria-label="Filtrera kundkort">
+            <button type="button" class="filter-pill is-active" data-owner="all">Alla <span class="pill-count" id="cust-count-all">0</span></button>
+            <button type="button" class="filter-pill" data-owner="johan">Johans kunder <span class="pill-count" id="cust-count-johan">0</span></button>
+            <button type="button" class="filter-pill" data-owner="jonas">Jonas kunder <span class="pill-count" id="cust-count-jonas">0</span></button>
+          </div>
+          <div class="admin-toolbar">
+            <input id="customer-search" type="search" placeholder="Sök företagsnamn, org.nr, kontaktperson, e-post, bilpark…" />
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="open-new-customer">+ Nytt kundkort</button>
+            </div>
+          </div>
+          <p class="help" id="customer-status"></p>
+          <div class="crm-grid" id="customer-list"></div>
+        </div>
       </section>
     </main>
-    <script src="/admin.js"></script>
+
+    <!-- NYTT KUNDKORT MODAL -->
+    <div class="modal" id="new-customer-modal" hidden>
+      <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="new-customer-title">
+        <div class="modal-head">
+          <h2 id="new-customer-title">Nytt kundkort</h2>
+          <button type="button" class="modal-close-x" id="close-new-customer-x" aria-label="Stäng">×</button>
+        </div>
+
+        <div class="crm-notice crm-notice-amber" id="new-customer-related-notice" hidden></div>
+
+        <form id="new-customer-form" novalidate>
+          <div class="crm-form-grid">
+            <div class="field">
+              <label for="new-org-nr">Organisationsnummer *</label>
+              <input id="new-org-nr" name="orgNr" placeholder="556123-4567" autocomplete="off" required />
+              <span class="help">10 siffror. Systemet kontrollerar direkt om bolaget redan finns.</span>
+            </div>
+            <div class="field">
+              <label for="new-company-name">Företagsnamn *</label>
+              <input id="new-company-name" name="companyName" placeholder="t.ex. Niemi Bil AB" required />
+            </div>
+            <div class="field">
+              <label for="new-owner">Ägare / ansvarig inköpare *</label>
+              <select id="new-owner" name="owner">
+                <option value="johan">Johan Larsson</option>
+                <option value="jonas">Jonas Elwan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="new-contact-name">Kontaktperson / VD</label>
+              <input id="new-contact-name" name="contactName" placeholder="För- och efternamn" />
+            </div>
+            <div class="field">
+              <label for="new-phone">Telefonnummer</label>
+              <input id="new-phone" name="phone" type="tel" placeholder="070-123 45 67" />
+            </div>
+            <div class="field">
+              <label for="new-email">E-post</label>
+              <input id="new-email" name="email" type="email" placeholder="namn@foretag.se" />
+            </div>
+            <div class="field crm-span-2">
+              <label for="new-fleet">Bilpark (kort beskrivning)</label>
+              <input id="new-fleet" name="fleetSummary" placeholder="t.ex. 12 personbilar (Volvo/VW) + 4 skåpbilar" />
+            </div>
+            <div class="field crm-span-2">
+              <label for="new-notes">Anteckningar</label>
+              <textarea id="new-notes" name="notes" rows="3" placeholder="Kontaktstatus, kommande byten, viktiga detaljer…"></textarea>
+            </div>
+          </div>
+
+          <p class="form-error" id="new-customer-error" hidden></p>
+          <div class="actions" style="margin-top: 14px;">
+            <button type="submit" class="btn btn-primary" id="save-new-customer">Skapa kundkort</button>
+            <button type="button" class="btn btn-ghost" id="close-new-customer">Avbryt</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- KUNDKORT DETALJ / REDIGERA MODAL -->
+    <div class="modal" id="customer-detail-modal" hidden>
+      <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="detail-company-heading">
+        <div class="crm-owner-banner" id="detail-owner-banner">
+          <div>
+            <span class="crm-owner-label">Kundkort ägs av</span>
+            <strong id="detail-owner-name">Ägare: Johan Larsson</strong>
+          </div>
+          <button type="button" class="modal-close-x" id="close-detail-x" aria-label="Stäng">×</button>
+        </div>
+
+        <div class="crm-notice crm-notice-duplicate" id="detail-duplicate-notice" hidden></div>
+        <div class="crm-notice crm-notice-amber" id="detail-related-notice" hidden></div>
+
+        <div class="crm-detail-title-row">
+          <h2 id="detail-company-heading">Företagsnamn</h2>
+          <span class="crm-org-pill" id="detail-org-pill">556123-4567</span>
+        </div>
+
+        <form id="edit-customer-form" novalidate>
+          <input type="hidden" id="edit-customer-id" />
+          <div class="crm-form-grid">
+            <div class="field">
+              <label for="edit-org-nr">Organisationsnummer *</label>
+              <input id="edit-org-nr" name="orgNr" required />
+            </div>
+            <div class="field">
+              <label for="edit-company-name">Företagsnamn *</label>
+              <input id="edit-company-name" name="companyName" required />
+            </div>
+            <div class="field">
+              <label for="edit-owner">Ägare / ansvarig inköpare *</label>
+              <select id="edit-owner" name="owner">
+                <option value="johan">Johan Larsson</option>
+                <option value="jonas">Jonas Elwan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edit-contact-name">Kontaktperson / VD</label>
+              <input id="edit-contact-name" name="contactName" />
+            </div>
+            <div class="field">
+              <label for="edit-phone">Telefonnummer</label>
+              <input id="edit-phone" name="phone" type="tel" />
+            </div>
+            <div class="field">
+              <label for="edit-email">E-post</label>
+              <input id="edit-email" name="email" type="email" />
+            </div>
+            <div class="field crm-span-2">
+              <label for="edit-fleet">Bilpark</label>
+              <input id="edit-fleet" name="fleetSummary" />
+            </div>
+            <div class="field crm-span-2">
+              <label for="edit-notes">Anteckningar</label>
+              <textarea id="edit-notes" name="notes" rows="3"></textarea>
+            </div>
+          </div>
+          <p class="form-error" id="edit-customer-error" hidden></p>
+          <div class="actions crm-detail-actions">
+            <button type="submit" class="btn btn-primary" id="save-edit-customer">Spara ändringar</button>
+            <button type="button" class="btn btn-ghost" id="close-detail-btn">Stäng</button>
+            <button type="button" class="btn btn-danger-ghost" id="delete-customer-btn">Ta bort kundkort</button>
+          </div>
+        </form>
+
+        <section class="crm-cases-section">
+          <h3>Kopplade ärenden (<span id="detail-cases-count">0</span>)</h3>
+          <div id="detail-cases-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <script src="/admin.js?v=6"></script>
   </body>
 </html>

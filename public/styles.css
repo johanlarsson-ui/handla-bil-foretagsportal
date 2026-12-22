@@ -1632,3 +1632,86 @@ html { scroll-behavior: smooth; }
 .home-airy .steps3 article{background:#fff;border-color:#d1ebe1}
 .home-airy #om-oss{background:#fff}.home-airy #kontakt{background:#eaf7f2}
 
+
+
+/* ===== Vehicle Category Segmented Control (Homepage) ===== */
+.seg-cat{margin-top:-10px;margin-bottom:16px;background:#f4f8f6;border-color:#dde8e4}
+.seg-cat.has-three{grid-template-columns:1fr 1fr .8fr}
+.seg-cat .seg-btn{padding:8px 10px;font-size:13px}
+.seg-cat .seg-btn.is-active{color:#00816a}
+
+/* ===== Admin Tabs, Filters, Badges & CRM Kundkort ===== */
+.admin-hero-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.admin-main-tabs{display:flex;gap:8px;margin:14px 0 10px}
+.admin-main-tab{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;padding:10px 18px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.admin-main-tab:hover{background:rgba(255,255,255,.24)}
+.admin-main-tab.is-active{background:#fff;color:#0f252b;border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(0,129,106,.14);color:#006e5a}
+.admin-main-tab:not(.is-active) .tab-badge{background:rgba(255,255,255,.22);color:#fff}
+
+.admin-filter-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d7e3df;background:#f5f9f7;color:#274046;padding:7px 13px;border-radius:999px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .15s}
+.filter-pill:hover{border-color:#00997e;color:#007d67}
+.filter-pill.is-active{background:#00997e;border-color:#00997e;color:#fff}
+.pill-count{font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:rgba(15,37,43,.08)}
+.filter-pill.is-active .pill-count{background:rgba(255,255,255,.24);color:#fff}
+
+.admin-card-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.admin-card-controls .field{margin:0}
+
+.badge-personbil{background:#e3f6f1!important;color:#006b58!important;border:1px solid #b8e8dc}
+.badge-transport{background:#e8f0fe!important;color:#1e40af!important;border:1px solid #bfdbfe}
+.badge-both{background:#f3e8ff!important;color:#6b21a8!important;border:1px solid #ddd6fe}
+.badge-owner-johan{background:#ecfdf5!important;color:#065f46!important;border:1px solid #a7f3d0}
+.badge-owner-jonas{background:#fef3c7!important;color:#92400e!important;border:1px solid #fde68a}
+
+.crm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:10px}
+.crm-card{border:1px solid #dce6e3;border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.crm-card:hover{border-color:#00997e;box-shadow:0 8px 22px rgba(0,129,106,.1)}
+.crm-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.crm-owner-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.crm-owner-pill-johan{background:#e3f6f1;color:#006b58;border:1px solid #b5e7db}
+.crm-owner-pill-jonas{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.crm-org-pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:#f1f5f4;color:#334e54}
+.crm-card h3{margin:2px 0 0;font-size:1.05rem;color:#0f252b}
+.crm-card-meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#4a5f63}
+.crm-card-fleet{margin:2px 0 0;font-size:13px;color:#274046;background:#f6faf8;padding:8px 10px;border-radius:10px}
+.crm-card-koncern{font-size:12px;font-weight:700;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:7px 10px}
+.crm-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid #edf2f0}
+
+.modal-card-wide{max-width:680px!important;width:min(94vw,680px)!important;max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h2{margin:0}
+.modal-close-x{border:0;background:transparent;font-size:26px;line-height:1;color:inherit;cursor:pointer;padding:2px 8px;border-radius:8px;opacity:.75}
+.modal-close-x:hover{opacity:1;background:rgba(0,0,0,.08)}
+
+.crm-owner-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:14px;margin-bottom:14px;color:#fff}
+.crm-owner-banner.is-johan{background:linear-gradient(135deg,#008069,#00a689)}
+.crm-owner-banner.is-jonas{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
+.crm-owner-label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.crm-owner-banner strong{font-size:1.15rem;letter-spacing:-.01em}
+
+.crm-notice{border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.45}
+.crm-notice-duplicate{background:#ecfdf5;border:2px solid #00997e;color:#064e3b}
+.crm-notice-amber{background:#fffbeb;border:2px solid #f59e0b;color:#78350f}
+.crm-notice-title{font-weight:800;margin-bottom:8px}
+.crm-related-list{display:flex;flex-direction:column;gap:8px}
+.crm-related-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.78);padding:8px 10px;border-radius:9px;border:1px solid rgba(245,158,11,.35)}
+
+.crm-detail-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.crm-detail-title-row h2{margin:0;font-size:1.3rem;color:#0f252b}
+.crm-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.crm-span-2{grid-column:1 / -1}
+.crm-detail-actions{margin-top:14px;align-items:center}
+.btn-sm{padding:6px 11px!important;font-size:12.5px!important}
+.btn-danger-ghost{margin-left:auto;border:1px solid #fecaca;background:#fff;color:#b91c1c;padding:9px 14px;border-radius:10px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.btn-danger-ghost:hover{background:#fef2f2}
+
+.crm-cases-section{margin-top:20px;padding-top:16px;border-top:1px solid #e2ebe8}
+.crm-cases-section h3{margin:0 0 10px;font-size:1rem;color:#0f252b}
+.crm-linked-case{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid #e2ebe8;border-radius:12px;margin-bottom:8px;background:#f8fbfa}
+
+@media (max-width:640px){
+  .crm-form-grid{grid-template-columns:1fr}
+  .crm-span-2{grid-column:auto}
+}

@@ -6,7 +6,48 @@ const formError = document.getElementById("form-error");
 const addCarBtn = document.getElementById("add-car");
 const tabOne = document.getElementById("tab-one");
 const tabMany = document.getElementById("tab-many");
+const catSeg = document.getElementById("cat-seg");
+const catBtns = [...document.querySelectorAll("#cat-seg .seg-btn")];
+const catBadaBtn = document.getElementById("cat-bada");
 let multi = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+const paramAnsvarig = (urlParams.get("ansvarig") || "").trim().toLowerCase();
+const paramTyp = (urlParams.get("typ") || "").trim().toLowerCase();
+const defaultAssignedTo =
+  paramAnsvarig === "jonas" || paramTyp === "transportbil" || paramTyp === "transportbilar"
+    ? "jonas"
+    : "johan";
+
+let vehicleCategory =
+  paramTyp === "transportbil" || paramTyp === "transportbilar" || paramAnsvarig === "jonas"
+    ? "transportbil"
+    : "personbil";
+let assignedTo = defaultAssignedTo;
+
+function updateCategoryUI() {
+  catBadaBtn.hidden = !multi;
+  catSeg.classList.toggle("has-three", multi);
+  if (!multi && vehicleCategory === "bada") {
+    vehicleCategory = defaultAssignedTo === "jonas" ? "transportbil" : "personbil";
+    assignedTo = vehicleCategory === "transportbil" ? "jonas" : "johan";
+  }
+  catBtns.forEach((btn) => {
+    const active = btn.dataset.category === vehicleCategory;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-checked", String(active));
+  });
+}
+
+catBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    vehicleCategory = btn.dataset.category;
+    if (vehicleCategory === "transportbil") assignedTo = "jonas";
+    else if (vehicleCategory === "personbil") assignedTo = "johan";
+    else assignedTo = defaultAssignedTo;
+    updateCategoryUI();
+  });
+});
 
 const formatThousands = (v) => { const d = String(v ?? "").replace(/\D/g, ""); return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""; };
 const formatRegistration = (v) => { const r = String(v ?? "").toUpperCase().replace(/[^A-ZÅÄÖ0-9]/g, "").slice(0, 8); return r.length > 3 ? r.slice(0, 3) + " " + r.slice(3) : r; };
@@ -41,12 +82,14 @@ function setMode(isMulti) {
   tabMany.classList.toggle("is-active", multi); tabMany.setAttribute("aria-selected", String(multi));
   if (!multi) [...carsEl.querySelectorAll(".car")].slice(1).forEach((c) => c.remove());
   else if (carsEl.querySelectorAll(".car").length < 2) addCar(false);
+  updateCategoryUI();
   refreshCars();
 }
 tabOne.addEventListener("click", () => setMode(false));
 tabMany.addEventListener("click", () => setMode(true));
 addCarBtn.addEventListener("click", () => addCar(true));
 addCar(false);
+updateCategoryUI();
 
 const debt = document.getElementById("debt");
 const debtPreview = () => {
@@ -91,6 +134,8 @@ function collectPayload() {
     city: form.city.value,
     saleTiming: form.saleTiming.value,
     contactPreference: "email",
+    vehicleCategory,
+    assignedTo,
     website: form.website.value,
     cars: [...carsEl.querySelectorAll(".car")].map((car, i) => Object.assign(
       { registrationNumber: car.querySelector(".reg").value, mileage: car.querySelector(".mileage").value, vatLeasing: vatSel.value },
@@ -111,7 +156,7 @@ function bindModal(modalId, openId, closeId, onOpen) {
 const caseError = document.getElementById("case-login-error");
 const caseModal = bindModal("case-login-modal", "open-case-login", "close-case-login", () => { caseError.hidden = true; document.getElementById("caseCode").focus(); });
 bindModal("privacy-modal", "open-privacy", "close-privacy");
-if (new URLSearchParams(window.location.search).get("login") === "1") caseModal.hidden = false;
+if (urlParams.get("login") === "1") caseModal.hidden = false;
 
 const caseForm = document.getElementById("case-login-form");
 caseForm.addEventListener("submit", async (event) => {
