@@ -768,7 +768,8 @@ app.post("/api/submissions", rateLimit, (req, res) => {
     caseCode: saved.caseCode,
     bidPath: saved.bidPath,
     bidUrl: `${publicOrigin(req)}${saved.bidPath}`,
-    adminPath: "/admin",
+    adminPath: `/admin?case=${encodeURIComponent(saved.caseCode)}`,
+    adminUrl: `${publicOrigin(req)}/admin?case=${encodeURIComponent(saved.caseCode)}`,
   });
 
   res.status(201).json({
@@ -949,6 +950,7 @@ app.post("/api/bids/:token/cars/:carId", (req, res) => {
     caseCode: row.case_code,
     bidPath: `/bud/${row.public_token}`,
     bidUrl: `${publicOrigin(req)}/bud/${row.public_token}`,
+    adminUrl: `${publicOrigin(req)}/admin?case=${encodeURIComponent(row.case_code)}`,
     adminPath: "/admin",
   });
 
@@ -1007,6 +1009,7 @@ app.post("/api/bids/:token/accept-all", (req, res) => {
     caseCode: row.case_code,
     bidPath: `/bud/${row.public_token}`,
     bidUrl: `${publicOrigin(req)}/bud/${row.public_token}`,
+    adminUrl: `${publicOrigin(req)}/admin?case=${encodeURIComponent(row.case_code)}`,
     adminPath: "/admin",
   });
 
