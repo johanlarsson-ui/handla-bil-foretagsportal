@@ -583,14 +583,22 @@ function webhookUrl() {
 function notifyWebhook(payload) {
   const url = webhookUrl();
   if (!url) return;
+  const body = JSON.stringify(payload);
   const headers = { "Content-Type": "application/json" };
-  if (process.env.WEBHOOK_SECRET) {
-    headers.Authorization = `Bearer ${process.env.WEBHOOK_SECRET}`;
+  if (process.env.WEBHOOK_SIGNING_SECRET) {
+    const ts = Math.floor(Date.now() / 1000);
+    const sig = crypto
+      .createHmac("sha256", process.env.WEBHOOK_SIGNING_SECRET.trim())
+      .update(`${ts}.${body}`)
+      .digest("hex");
+    headers["X-Portal-Signature"] = `t=${ts},v1=${sig}`;
+  } else if (process.env.WEBHOOK_SECRET) {
+    headers.Authorization = `Bearer ${process.env.WEBHOOK_SECRET.trim()}`;
   }
   fetch(url, {
     method: "POST",
     headers,
-    body: JSON.stringify(payload),
+    body,
   }).catch((error) => {
     console.warn("Webhook misslyckades:", error?.message || error);
   });
