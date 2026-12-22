@@ -1,0 +1,17 @@
+{
+  "name": "handla-bil-foretagsinkop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publik inskicksportal för företagsbilar till Handla Bil Sverige AB",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

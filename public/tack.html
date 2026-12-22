@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tack för ert inskick – Handla Bil</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="site-header">
+    <div class="info-bar">
+      <div class="info-bar-inner">
+        <span>Uppsala – <a href="tel:+46184744250">018-474 42 50</a></span>
+        <span>Östersund – <a href="tel:+4663123123">063-12 31 23</a></span>
+        <span>Upphämtning i hela Sverige</span>
+      </div>
+    </div>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="brand" href="/">
+          <img src="/handlabil-logo.webp" alt="Handla Bil" />
+        </a>
+        <div class="nav-actions">
+          <button type="button" class="nav-phone nav-callback-btn" id="open-callback">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            Bli uppringd
+          </button>
+          <a class="case-login-open" href="/?login=1">Har du en ärendekod? Se dina bud</a>
+        </div>
+      </div>
+    </header>
+    </div>
+    <main class="page">
+
+      <section class="hero">
+        <h1>Tack, vi har tagit emot bilarna</h1>
+        <p>Vi på Handla Bil återkommer med ett inköpsbud. Behöver ni nå vårt inköpsteam går det bra att ringa Uppsala eller Östersund.</p>
+      </section>
+
+      <section class="panel" id="summary">
+        <p class="muted">Hämtar sammanfattning…</p>
+      </section>
+
+      <footer class="footer site-footer">
+        <div class="footer-grid">
+          <div>
+            <strong>Uppsala</strong>
+            <p>Fullerö Backe 113B, 755 94 Uppsala · 018-474 42 50</p>
+            <p class="footer-actions">
+              <a href="tel:+46184744250">Ring</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Fuller%C3%B6%20Backe%20113B%2C%20755%2094%20Uppsala" target="_blank" rel="noopener noreferrer">Vägbeskrivning</a>
+            </p>
+          </div>
+          <div>
+            <strong>Östersund</strong>
+            <p>Brosslarvägen 21C, 831 72 Östersund · 063-12 31 23</p>
+            <p class="footer-actions">
+              <a href="tel:+4663123123">Ring</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Brosslarv%C3%A4gen%2021C%2C%20831%2072%20%C3%96stersund" target="_blank" rel="noopener noreferrer">Vägbeskrivning</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-copy">© 2026 Handla Bil Sverige AB. Alla rättigheter förbehållna.</p>
+      </footer>
+    </main>
+    <script src="/tack.js"></script>
+      <div class="modal" id="callback-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="callback-title">
+        <h2 id="callback-title">Bli uppringd</h2>
+        <p class="help">Fyll i ert telefonnummer så ringer Johan eller Jonas på Handla Bil upp er så snart vi kan.</p>
+        <form id="callback-form" novalidate>
+          <div class="field">
+            <label for="callbackPhone">Telefonnummer</label>
+            <input id="callbackPhone" name="phone" type="tel" autocomplete="tel" placeholder="070-123 45 67" required />
+          </div>
+          <div class="field">
+            <label for="callbackName">Namn eller företag (valfritt)</label>
+            <input id="callbackName" name="name" autocomplete="organization" placeholder="T.ex. Anna, Exempel AB" />
+          </div>
+          <p class="form-error" id="callback-error" hidden></p>
+          <div class="actions" style="margin-top: 12px;">
+            <button class="btn btn-primary" type="submit">Ring upp mig</button>
+            <button class="btn btn-ghost" type="button" id="close-callback">Stäng</button>
+          </div>
+        </form>
+        <div id="callback-success" hidden>
+          <p style="margin: 0 0 14px; font-weight: 600; color: #0d5c50;">Tack! Vi har tagit emot ert nummer och ringer upp er inom kort.</p>
+          <button class="btn btn-primary" type="button" onclick="document.getElementById('callback-modal').hidden = true">Stäng</button>
+        </div>
+      </div>
+    </div>
+    <script src="/callback.js"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Admin – Företagsinköp Handla Bil</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="admin-page">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="site-header">
+    <div class="info-bar">
+      <div class="info-bar-inner">
+        <span>Uppsala – <a href="tel:+46184744250">018-474 42 50</a></span>
+        <span>Östersund – <a href="tel:+4663123123">063-12 31 23</a></span>
+        <span>Upphämtning i hela Sverige</span>
+      </div>
+    </div>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="brand" href="/">
+          <img src="/handlabil-logo.webp" alt="Handla Bil" />
+        </a>
+        <p class="nav-user" id="admin-user">Intern översikt</p>
+      </div>
+    </header>
+    </div>
+    <main class="page">
+      <section class="panel login-card" id="login-view">
+        <h1>Logga in</h1>
+        <p class="help">Den här sidan är bara för Handla Bil.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="buyer">Inköpare</label>
+            <select id="buyer" name="buyer" required>
+              <option value="johan.larsson@handlabil.se">Johan Larsson · johan.larsson@handlabil.se</option>
+              <option value="jonas.elwan@handlabil.se">Jonas Elwan · jonas.elwan@handlabil.se</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="password">Adminlösenord</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p class="form-error" id="login-error" hidden></p>
+          <div class="login-actions" style="margin-top: 14px;">
+            <button class="btn btn-primary" type="submit">Logga in</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="admin-view" hidden>
+        <div class="hero">
+          <h1>Inkomna företagsinskick</h1>
+          <p id="admin-hero-user">Sök, uppdatera status och exportera underlaget.</p>
+        </div>
+        <div class="panel">
+          <div class="admin-toolbar">
+            <input id="search" type="search" placeholder="Sök företag, ärendekod, regnummer…" />
+            <div class="actions">
+              <a class="btn btn-primary" id="export-csv" href="/api/admin/export.csv">Exportera CSV</a>
+              <button class="logout" type="button" id="logout">Logga ut</button>
+            </div>
+          </div>
+          <p class="help" id="admin-status"></p>
+          <div class="admin-list" id="admin-list"></div>
+        </div>
+      </section>
+    </main>
+    <script src="/admin.js"></script>
+  </body>
+</html>
