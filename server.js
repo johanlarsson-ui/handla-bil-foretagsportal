@@ -1018,6 +1018,45 @@ async function customerBidView(row) {
   };
 }
 
+app.post(
+  "/api/admin/cars/:id/accept-counter",
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const car = await db.get("SELECT * FROM cars WHERE id = ?", [Number(req.params.id)]);
+    if (!car) return res.status(404).json({ error: "Bilen hittades inte." });
+    if (car.customer_decision !== "counter" || car.customer_counter_amount == null) {
+      return res.status(400).json({ error: "Det finns inget motbud att acceptera för den här bilen." });
+    }
+    if (!car.bid_published_at || car.bid_amount == null) {
+      return res.status(400).json({ error: "Det finns inget publicerat bud för den här bilen." });
+    }
+
+    const stamp = nowIso();
+    const agreedAmount = car.customer_counter_amount;
+    const previousBid = car.bid_amount;
+    // Motbudet blir det överenskomna priset och bilen markeras som accepterad till det beloppet.
+    await db.run(
+      "UPDATE cars SET bid_amount = ?, customer_decision = ?, customer_decision_at = ? WHERE id = ?",
+      [agreedAmount, "accepted", stamp, car.id]
+    );
+
+    const submission = await db.get("SELECT * FROM submissions WHERE id = ?", [car.submission_id]);
+    const updatedBy = req.admin?.buyerName || "Handla Bil Sverige AB";
+    const allCars = await listCarsForSubmission(submission.id);
+    const allAccepted = allCars.every((c) => c.customer_decision === "accepted");
+    const nextStatus = allAccepted && submission.status !== "Avslutad" ? "Köpt" : submission.status;
+    await db.run(
+      "UPDATE submissions SET status = ?, bid_updated_by = ?, updated_at = ? WHERE id = ?",
+      [nextStatus, updatedBy, stamp, submission.id]
+    );
+
+    // Inget webhook-event: kunden får inget nytt bud att svara på, affären är överenskommen.
+    const freshSub = await db.get("SELECT * FROM submissions WHERE id = ?", [car.submission_id]);
+    const updatedSubmission = await serializeSubmission(freshSub, { includeInternal: true });
+    res.json({ submission: updatedSubmission, agreedAmount, previousBid });
+  })
+);
+
 app.get(
   "/api/bids/:token",
   asyncHandler(async (req, res) => {

@@ -62,6 +62,38 @@ function pill(label, value) {
   return `<span class="pill">${label}: ${escapeHtml(value)}</span>`;
 }
 
+function counterActions(car) {
+  const d = car.customerDecision;
+  if (!d || d.decision !== "counter") {
+    if (d?.decision === "accepted" && d.counterAmount != null && car.bid && Number(d.counterAmount) === Number(car.bid.amount)) {
+      return `<p class="counter-accepted-note">Motbudet på ${formatNumber(d.counterAmount)} kr är accepterat – överenskommet pris ${formatNumber(car.bid.amount)} kr${car.vatLeasing === "VMB" ? " (VMB)" : car.isVatCar ? " inkl. moms" : ""}.</p>`;
+    }
+    return "";
+  }
+  const hasAmount = d.counterAmount != null;
+  return `<div class="counter-admin-box">
+    <p class="counter-admin-title">${hasAmount ? `Kundens motbud: <strong>${formatNumber(d.counterAmount)} kr</strong>` : "Kunden har ställt en fråga"}${car.bid ? ` · Vårt publicerade bud: ${formatNumber(car.bid.amount)} kr` : ""}</p>
+    ${d.comment ? `<p class="help">Kundens meddelande: ${escapeHtml(d.comment)}</p>` : ""}
+    <div class="actions">
+      ${hasAmount ? `<button type="button" class="btn btn-primary accept-counter">Acceptera motbud (${formatNumber(d.counterAmount)} kr)</button>` : ""}
+      <button type="button" class="btn btn-ghost revise-bid">Ändra / lämna nytt bud</button>
+    </div>
+    <p class="help">${hasAmount ? "Acceptera motbud gör motbudet till överenskommet pris. " : ""}Ändra / lämna nytt bud: justera beloppet nedan och publicera, så kan kunden svara igen.</p>
+  </div>`;
+}
+
+function counterBanner(item) {
+  const counters = (item.cars || []).filter((car) => car.customerDecision?.decision === "counter");
+  if (!counters.length) return "";
+  return `<div class="counter-case-banner">${counters
+    .map((car) =>
+      car.customerDecision.counterAmount != null
+        ? `<strong>Motbud från kunden:</strong> ${escapeHtml(car.registrationNumber)} – ${formatNumber(car.customerDecision.counterAmount)} kr${car.bid ? ` (vårt bud ${formatNumber(car.bid.amount)} kr)` : ""}`
+        : `<strong>Fråga från kunden:</strong> ${escapeHtml(car.registrationNumber)}`
+    )
+    .join("<br />")}</div>`;
+}
+
 function decisionText(decision) {
   if (!decision) return "";
   if (decision.decision === "accepted") return "Accepterat";
@@ -244,10 +276,11 @@ function renderSubmissions(submissions, counts) {
                   ? `<p class="help">Kundens svar ${formatDate(car.customerDecision.decidedAt)}${car.customerDecision.comment ? `: ${escapeHtml(car.customerDecision.comment)}` : ""}${car.customerDecision.counterAmount != null ? ` · Motbud ${formatNumber(car.customerDecision.counterAmount)} kr` : ""}${car.customerDecision.pickupDate ? ` · Hämtning: ${escapeHtml(car.customerDecision.pickupDate)}` : ""}</p>`
                   : ""
               }
+              ${counterActions(car)}
               <div class="bid-form grid">
                 <div class="field">
                   <label>${car.isVatCar ? "Bud (kr inkl. moms, 25 %)" : car.vatLeasing === "VMB" ? "Bud (kr, VMB)" : "Bud (kr)"}</label>
-                  <input class="bid-amount" data-vat="${car.isVatCar ? "1" : ""}" inputmode="numeric" value="${draft.amount ?? ""}" />
+                  <input class="bid-amount" data-vat="${car.isVatCar ? "1" : ""}" inputmode="numeric" value="${car.customerDecision?.decision === "counter" && car.customerDecision.counterAmount != null ? car.customerDecision.counterAmount : draft.amount ?? ""}" />
                   <p class="help bid-vat-preview">${car.isVatCar ? (draft.amount ? `= ${formatNumber(Math.round(draft.amount / 1.25))} kr exkl. moms (25 %)` : "") : car.vatLeasing === "VMB" ? "Vinstmarginalbeskattning (VMB) – ingen momsuppdelning" : "Momsmetod okänd (Vet ej)"}</p>
                 </div>
                 <div class="field">
@@ -260,7 +293,7 @@ function renderSubmissions(submissions, counts) {
                 </div>
               </div>
               <div class="actions" style="margin-top: 8px;">
-                <button type="button" class="btn btn-primary publish-bid">Spara &amp; publicera bud</button>
+                <button type="button" class="btn btn-primary publish-bid">${car.customerDecision?.decision === "counter" ? "Publicera nytt bud" : car.bid ? "Ändra &amp; publicera bud" : "Spara &amp; publicera bud"}</button>
               </div>
               <p class="error bid-error"></p>
             </article>
@@ -310,6 +343,7 @@ function renderSubmissions(submissions, counts) {
             ${customerAction}
           </div>
           <p class="help">Ärendekod: <strong>${escapeHtml(item.caseCode)}</strong></p>
+          ${counterBanner(item)}
           ${item.bidUpdatedBy ? `<p class="help">Senast uppdaterat bud: ${escapeHtml(item.bidUpdatedBy)}</p>` : ""}
           <p class="help bid-link">${window.location.origin}${item.bidPath}</p>
           <div class="confirm-list" style="margin-top: 12px;">${cars}</div>
@@ -790,6 +824,33 @@ listEl.addEventListener("click", async (event) => {
       email: s.email,
       owner: s.assignedTo || currentAdmin.owner,
     });
+    return;
+  }
+
+  const acceptCounterBtn = event.target.closest(".accept-counter");
+  if (acceptCounterBtn) {
+    const carBox = acceptCounterBtn.closest("[data-car-id]");
+    const errorEl = carBox.querySelector(".bid-error");
+    errorEl.textContent = "";
+    if (!window.confirm("Acceptera kundens motbud? Motbudet blir det överenskomna priset.")) return;
+    acceptCounterBtn.disabled = true;
+    try {
+      await api(`/api/admin/cars/${carBox.dataset.carId}/accept-counter`, { method: "POST", body: "{}" });
+      await loadSubmissions();
+    } catch (error) {
+      acceptCounterBtn.disabled = false;
+      errorEl.textContent = error.message;
+    }
+    return;
+  }
+
+  const reviseBtn = event.target.closest(".revise-bid");
+  if (reviseBtn) {
+    const carBox = reviseBtn.closest("[data-car-id]");
+    const input = carBox.querySelector(".bid-amount");
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    input.focus();
+    input.select();
     return;
   }
 
