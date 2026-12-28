@@ -44,8 +44,10 @@ function render(data) {
             ${car.bid.comment ? `<p>${escapeHtml(car.bid.comment)}</p>` : ""}
             ${
               car.remainingDebt != null
-                ? `<p class="help">Restskuld: ${formatNumber(car.remainingDebtInclVat)} kr inkl. moms · ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms</p>
-                   <p class="net">Netto kvar efter restskuld: <strong>${formatNumber(car.bid.netAfterDebt)} kr${car.isVatCar ? " inkl. moms" : ""}</strong>${car.bid.netAfterDebtExclVat != null ? ` · ${formatNumber(car.bid.netAfterDebtExclVat)} kr exkl. moms` : ""} <span class="help">(Bud − restskuld inkl. moms)</span></p>`
+                ? `${car.vatLeasing === "VMB"
+                    ? `<p class="help">Restskuld: ${formatNumber(car.remainingDebt)} kr</p>`
+                    : `<p class="help">Restskuld: ${formatNumber(car.remainingDebtInclVat)} kr inkl. moms · ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms</p>`}
+                   <p class="net">Netto kvar efter restskuld: <strong>${formatNumber(car.bid.netAfterDebt)} kr${car.isVatCar ? " inkl. moms" : ""}</strong>${car.bid.netAfterDebtExclVat != null ? ` · ${formatNumber(car.bid.netAfterDebtExclVat)} kr exkl. moms` : ""} <span class="help">(Bud − restskuld${car.vatLeasing === "VMB" ? "" : " inkl. moms"})</span></p>`
                 : ""
             }
           </div>
@@ -104,7 +106,7 @@ function render(data) {
           <strong>${escapeHtml(car.registrationNumber)}</strong>
           <div class="meta">
             <span class="pill">${formatNumber(car.mileage)} mil</span>
-            ${car.remainingDebt != null ? `<span class="pill">Restskuld ${formatNumber(car.remainingDebtInclVat)} kr inkl. / ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms</span>` : ""}
+            ${car.remainingDebt != null ? (car.vatLeasing === "VMB" ? `<span class="pill">Restskuld ${formatNumber(car.remainingDebt)} kr</span>` : `<span class="pill">Restskuld ${formatNumber(car.remainingDebtInclVat)} kr inkl. / ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms</span>`) : ""}
           </div>
           ${bidBlock}
           ${decision}

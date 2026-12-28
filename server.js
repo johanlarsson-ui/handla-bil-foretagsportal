@@ -379,7 +379,8 @@ function validateSubmission(body) {
       mileage,
       remainingDebt,
       remainingDebtVat:
-        remainingDebt == null
+        remainingDebt == null ||
+        parseOptionalChoice(car.vatLeasing, ["Momsbil", "Leasing", "VMB", "Vet ej"]) === "VMB"
           ? null
           : parseOptionalChoice(car.remainingDebtVat, ["inkl", "exkl"]) || "inkl",
       towbar: parseOptionalChoice(car.towbar, ["Ja", "Nej"]),
@@ -422,6 +423,10 @@ const vatMethod = (v) =>
 
 function debtSplit(row) {
   if (row.remaining_debt == null) return { inkl: null, exkl: null, enteredAs: null };
+  // VMB (ej moms): restskulden är ett belopp utan moms – ingen inkl./exkl.-uppdelning.
+  if (row.vat_leasing === "VMB") {
+    return { inkl: row.remaining_debt, exkl: null, enteredAs: null };
+  }
   const enteredAs = row.remaining_debt_vat === "exkl" ? "exkl" : "inkl";
   return enteredAs === "exkl"
     ? { inkl: inclVat(row.remaining_debt), exkl: row.remaining_debt, enteredAs }
@@ -443,8 +448,9 @@ function serializeCar(row, { includeInternal = false } = {}) {
     remainingDebt: debt.inkl,
     remainingDebtEntered: row.remaining_debt,
     remainingDebtEnteredAs: debt.enteredAs,
-    remainingDebtInclVat: debt.inkl,
+    remainingDebtInclVat: row.vat_leasing === "VMB" ? null : debt.inkl,
     remainingDebtExclVat: debt.exkl,
+    remainingDebtVatApplies: row.vat_leasing !== "VMB",
     isVatCar: vat,
     vatMethod: vatMethod(row.vat_leasing),
     towbar: row.towbar,
@@ -849,19 +855,25 @@ app.post(
         registrationNumber: car.registrationNumber,
         mileage: car.mileage,
         remainingDebt: car.remainingDebt,
-        remainingDebtEnteredAs: car.remainingDebtVat,
+        // Oförändrat för momsbilar/okänt (fältet utelämnas som tidigare); null för VMB = ingen momsuppdelning.
+        remainingDebtEnteredAs: car.vatLeasing === "VMB" ? null : car.remainingDebtVat,
         remainingDebtInclVat:
-          car.remainingDebt == null
+          car.vatLeasing === "VMB"
             ? null
-            : car.remainingDebtVat === "exkl"
-              ? inclVat(car.remainingDebt)
-              : car.remainingDebt,
+            : car.remainingDebt == null
+              ? null
+              : car.remainingDebtVat === "exkl"
+                ? inclVat(car.remainingDebt)
+                : car.remainingDebt,
         remainingDebtExclVat:
-          car.remainingDebt == null
+          car.vatLeasing === "VMB"
             ? null
-            : car.remainingDebtVat === "exkl"
-              ? car.remainingDebt
-              : exclVat(car.remainingDebt),
+            : car.remainingDebt == null
+              ? null
+              : car.remainingDebtVat === "exkl"
+                ? car.remainingDebt
+                : exclVat(car.remainingDebt),
+        remainingDebtVatApplies: car.remainingDebtVatApplies,
         vatCar: isVatCar(car.vatLeasing),
         vatMethod: vatMethod(car.vatLeasing),
         towbar: car.towbar,
@@ -995,6 +1007,7 @@ async function customerBidView(row) {
       remainingDebtEnteredAs: car.remainingDebtEnteredAs,
       remainingDebtInclVat: car.remainingDebtInclVat,
       remainingDebtExclVat: car.remainingDebtExclVat,
+      remainingDebtVatApplies: car.remainingDebtVatApplies,
       vatLeasing: car.vatLeasing,
       isVatCar: car.isVatCar,
       vatMethod: car.vatMethod,

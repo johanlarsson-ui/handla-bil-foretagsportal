@@ -96,6 +96,7 @@ const debtPreview = () => {
   const el = document.getElementById("debt-preview");
   const n = Number(String(debt.value).replace(/\D/g, ""));
   if (!n) { el.textContent = ""; return; }
+  if (vatSel.value === "VMB") { el.textContent = ""; return; } // VMB: restskuld utan moms
   const ex = checked("remainingDebtVat") === "exkl";
   const inkl = ex ? Math.round(n * 1.25) : n, exkl = ex ? n : Math.round(n / 1.25);
   const f = (v) => v.toLocaleString("sv-SE");
@@ -104,11 +105,25 @@ const debtPreview = () => {
 debt.addEventListener("input", () => { debt.value = formatThousands(debt.value); debtPreview(); });
 form.querySelectorAll('input[name="remainingDebtVat"]').forEach((r) => r.addEventListener("change", debtPreview));
 const vatSel = document.getElementById("vatLeasing");
+const debtVatChoice = document.getElementById("debt-vat-choice");
+// Ej moms (VMB): dölj Inkl./Exkl. moms och momsuppdelningen för restskulden.
+function syncDebtVatVisibility() {
+  const vmb = vatSel.value === "VMB";
+  if (debtVatChoice) debtVatChoice.hidden = vmb;
+  if (vmb) {
+    // Ett tidigare val av "Exkl. moms" får inte följa med när bilen är VMB.
+    const inkl = form.querySelector('input[name="remainingDebtVat"][value="inkl"]');
+    if (inkl) inkl.checked = true;
+  }
+  debtPreview();
+}
 vatSel.addEventListener("change", () => {
   const v = vatSel.value;
   document.getElementById("vat-note").textContent = v === "VMB" ? "Vinstmarginalbeskattning (VMB) – budet anges utan momsuppdelning."
     : v === "Momsbil" ? "Vanlig moms (25 %) – ni får budet både inkl. och exkl. moms." : "";
+  syncDebtVatVisibility();
 });
+syncDebtVatVisibility();
 
 function clearErrors() {
   formError.hidden = true; formError.textContent = "";
@@ -119,7 +134,7 @@ const showFieldError = (name, msg) => { const el = document.querySelector('[data
 function collectPayload() {
   const extras = {
     remainingDebt: debt.value,
-    remainingDebtVat: checked("remainingDebtVat") || "inkl",
+    remainingDebtVat: vatSel.value === "VMB" ? null : checked("remainingDebtVat") || "inkl",
     towbar: checked("towbar"),
     summerWinterWheels: checked("summerWinterWheels"),
     twoKeys: checked("twoKeys"),

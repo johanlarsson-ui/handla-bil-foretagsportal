@@ -112,7 +112,9 @@ function bidMail(item) {
         `${car.registrationNumber}: ${formatNumber(car.bid.amount)} kr ${car.isVatCar ? `inkl. moms (${formatNumber(car.bid.amountExclVat)} kr exkl. moms, 25 %)` : car.vatLeasing === "VMB" ? "(VMB, vinstmarginalbeskattning)" : ""}, giltigt t.o.m. ${car.bid.validUntil}`
       );
       if (car.remainingDebt != null) {
-        lines.push(`  Restskuld: ${formatNumber(car.remainingDebtInclVat)} kr inkl. moms (${formatNumber(car.remainingDebtExclVat)} kr exkl. moms)`);
+        lines.push(car.vatLeasing === "VMB"
+          ? `  Restskuld: ${formatNumber(car.remainingDebt)} kr`
+          : `  Restskuld: ${formatNumber(car.remainingDebtInclVat)} kr inkl. moms (${formatNumber(car.remainingDebtExclVat)} kr exkl. moms)`);
         lines.push(`  Netto efter restskuld: ${formatNumber(car.bid.netAfterDebt)} kr${car.bid.netAfterDebtExclVat != null ? ` inkl. moms (${formatNumber(car.bid.netAfterDebtExclVat)} kr exkl. moms)` : ""}`);
       }
       if (car.bid.comment) lines.push(`  ${car.bid.comment}`);
@@ -227,7 +229,7 @@ function renderSubmissions(submissions, counts) {
               <strong>${escapeHtml(car.registrationNumber)}</strong>
               <div class="meta">
                 <span class="pill">${formatNumber(car.mileage)} mil</span>
-                ${car.remainingDebt != null ? `<span class="pill">Restskuld ${formatNumber(car.remainingDebtInclVat)} kr inkl. / ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms (angivet ${car.remainingDebtEnteredAs === "exkl" ? "exkl." : "inkl."})</span>` : ""}
+                ${car.remainingDebt != null ? (car.vatLeasing === "VMB" ? `<span class="pill">Restskuld ${formatNumber(car.remainingDebt)} kr</span>` : `<span class="pill">Restskuld ${formatNumber(car.remainingDebtInclVat)} kr inkl. / ${formatNumber(car.remainingDebtExclVat)} kr exkl. moms (angivet ${car.remainingDebtEnteredAs === "exkl" ? "exkl." : "inkl."})</span>`) : ""}
                 ${pill("Dragkrok", car.towbar)}
                 ${pill("S&V-hjul", car.summerWinterWheels)}
                 ${pill("Moms/leasing", car.vatLeasing)}

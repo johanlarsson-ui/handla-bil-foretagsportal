@@ -103,7 +103,7 @@
             <summary>Lägg till fler detaljer (restskuld, utrustning, kommentar)</summary>
             <div class="more-body">
               <div class="field"><label for="debt">Restskuld (valfritt)</label><input id="debt" inputmode="numeric" placeholder="t.ex. 150 000" />
-                <div class="seg-mini"><label><input type="radio" name="remainingDebtVat" value="inkl" checked /> Inkl. moms</label><label><input type="radio" name="remainingDebtVat" value="exkl" /> Exkl. moms</label></div>
+                <div class="seg-mini" id="debt-vat-choice"><label><input type="radio" name="remainingDebtVat" value="inkl" checked /> Inkl. moms</label><label><input type="radio" name="remainingDebtVat" value="exkl" /> Exkl. moms</label></div>
                 <span class="debt-vat-preview" id="debt-preview"></span></div>
               <div class="grid2 opts">
                 <div class="field"><label>S&amp;V-hjul</label><div class="seg-mini"><label><input type="radio" name="summerWinterWheels" data-field="summerWinterWheels" value="Ja" /> Ja</label><label><input type="radio" name="summerWinterWheels" data-field="summerWinterWheels" value="Nej" /> Nej</label></div></div>
@@ -223,7 +223,7 @@
   </div>
 </template>
 
-    <script src="/app.js?v=3"></script>
+    <script src="/app.js?v=4"></script>
       <div class="modal" id="callback-modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="callback-title">
         <h2 id="callback-title">Bli uppringd</h2>
